@@ -49,7 +49,7 @@ const ICONS = {
   soundcloud: svg(
     `<path fill="currentColor" d="M8.2 17.6h8.5a3.2 3.2 0 0 0 .2-6.4 4.8 4.8 0 0 0-9.1-.8 3.2 3.2 0 0 0 .4 7.2z"/>`
   ),
-  bandcamp: `<svg class="is-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1DA0C3"/><path fill="#fff" d="M9.66 8.25h8.67L14.3 15.7H5.62z"/></svg>`,
+  bandcamp: svg(`<path fill="currentColor" d="M8.7 6.7h12.28L15.27 17.25H2.98z"/>`),
   bandcampMark: svg(`<path fill="currentColor" d="M8.7 6.7h12.28L15.27 17.25H2.98z"/>`),
   audiomack: svg(
     `<path d="M5 12v3.2a3 3 0 0 0 3 3h.2M19 12v3.2a3 3 0 0 1-3 3h-.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 12V10a7 7 0 0 1 14 0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>`
@@ -85,18 +85,18 @@ const ICONS = {
 };
 
 const PLATFORMS = {
-  spotify: { label: "Spotify", brand: "#1DB954", ink: "#06210f", icon: ICONS.spotify },
-  apple: { label: "Apple Music", brand: "#FA233B", ink: "#fff", icon: ICONS.apple },
-  youtubeMusic: { label: "YouTube Music", brand: "#FF0033", ink: "#fff", icon: ICONS.youtubeMusic },
-  youtube: { label: "YouTube", brand: "#FF0033", ink: "#fff", icon: ICONS.youtube },
-  amazon: { label: "Amazon Music", brand: "#25D1DA", ink: "#062326", icon: ICONS.amazon },
-  deezer: { label: "Deezer", brand: "#A238FF", ink: "#fff", icon: ICONS.deezer },
-  tidal: { label: "TIDAL", brand: "#ffffff", ink: "#111111", icon: ICONS.tidal },
-  soundcloud: { label: "SoundCloud", brand: "#FF5500", ink: "#fff", icon: ICONS.soundcloud },
-  bandcamp: { label: "Bandcamp", brand: "#1DA0C3", ink: "#fff", icon: ICONS.bandcamp },
-  audiomack: { label: "Audiomack", brand: "#FFA200", ink: "#1a120c", icon: ICONS.audiomack },
-  pandora: { label: "Pandora", brand: "#3668FF", ink: "#fff", icon: ICONS.pandora },
-  itunes: { label: "iTunes", brand: "#FB5BC5", ink: "#1a120c", icon: ICONS.itunes },
+  spotify: { label: "Spotify", icon: ICONS.spotify },
+  apple: { label: "Apple Music", icon: ICONS.apple },
+  youtubeMusic: { label: "YouTube Music", icon: ICONS.youtubeMusic },
+  youtube: { label: "YouTube", icon: ICONS.youtube },
+  amazon: { label: "Amazon Music", icon: ICONS.amazon },
+  deezer: { label: "Deezer", icon: ICONS.deezer },
+  tidal: { label: "TIDAL", icon: ICONS.tidal },
+  soundcloud: { label: "SoundCloud", icon: ICONS.soundcloud },
+  bandcamp: { label: "Bandcamp", icon: ICONS.bandcamp },
+  audiomack: { label: "Audiomack", icon: ICONS.audiomack },
+  pandora: { label: "Pandora", icon: ICONS.pandora },
+  itunes: { label: "iTunes", icon: ICONS.itunes },
 };
 
 const SOCIALS = {
@@ -259,7 +259,7 @@ function rememberPlatform(id) {
   }
 }
 
-function makeLink({ href, label, icon, brand, ink, primary, kicker, platform, release }) {
+function makeLink({ href, label, icon, primary, kicker, platform, release }) {
   const anchor = document.createElement("a");
   anchor.className = primary ? "link is-primary" : "link";
   anchor.href = href;
@@ -270,14 +270,7 @@ function makeLink({ href, label, icon, brand, ink, primary, kicker, platform, re
 
   const badge = document.createElement("span");
   badge.className = "link-icon";
-  badge.style.background = brand;
-  badge.style.color = ink;
   badge.innerHTML = icon;
-  if (badge.querySelector(".is-logo")) {
-    badge.classList.add("is-logo");
-    badge.style.background = "transparent";
-    badge.style.boxShadow = "none";
-  }
 
   const text = document.createElement("span");
   text.className = "link-copy";
@@ -333,8 +326,6 @@ function paintLinks(release) {
           href: release.links[id].trim(),
           label: platform.label,
           icon: platform.icon,
-          brand: platform.brand,
-          ink: platform.ink,
           primary,
           kicker: kickerFor(upcoming, primary, primary ? preferred.reason : null),
           platform: id,
@@ -350,8 +341,6 @@ function paintLinks(release) {
         href: item.url.trim(),
         label: item.label,
         icon: ICONS.link,
-        brand: "var(--accent)",
-        ink: "#1a120c",
         primary: false,
         kicker: upcoming ? "Pre-save" : "",
         platform: "",
@@ -426,7 +415,6 @@ function paintCatalog(selected) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = release.slug === selected.slug ? "release-card is-active" : "release-card";
-    button.style.setProperty("--card-accent", release.accent || site.accent || "#e07a45");
     if (release.slug === selected.slug) button.setAttribute("aria-current", "true");
 
     const thumb = document.createElement("span");
@@ -469,7 +457,6 @@ function paintCatalog(selected) {
 }
 
 function paintCover(release) {
-  const accent = release.accent || site.accent || "#e07a45";
   els.fallback.textContent = release.title;
   if (!release.cover) {
     els.cover.hidden = true;
@@ -497,14 +484,6 @@ function paintCover(release) {
 }
 
 function paintRelease(release) {
-  const accent = release.accent || site.accent || "#e07a45";
-  const previous = document.documentElement.style.getPropertyValue("--accent").trim();
-  if (previous && previous !== accent) {
-    document.querySelector(".glow").classList.add("is-switching");
-    window.setTimeout(() => document.querySelector(".glow").classList.remove("is-switching"), 220);
-  }
-  document.documentElement.style.setProperty("--accent", accent);
-
   const upcoming = isUpcoming(release);
   els.kicker.textContent = `${typeLabel(release.type)} · ${upcoming ? "Pre-save" : "Out now"}`;
   els.title.textContent = release.title;
@@ -527,7 +506,6 @@ function paintRelease(release) {
   setMeta("property", "og:description", release.blurb || description);
   setMeta("name", "twitter:title", pageTitle);
   setMeta("name", "twitter:description", release.blurb || description);
-  setMeta("name", "theme-color", accent);
 
   paintCover(release);
   paintLinks(release);

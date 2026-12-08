@@ -1,5 +1,39 @@
 [
   {
+    "slug": "OPTOCOUPLER",
+    "title": "OPTOCOUPLER",
+    "type": "single",
+    "releaseDate": "2026-12-04",
+    "cover": "assets/covers/optocoupler.webp",
+    "accent": "#0b4444",
+    "featured": true,
+    "blurb": "",
+    "links": {
+      "spotify": "https://open.spotify.com/album/752SDDASwLHT38HElTyZQJ",
+      "apple": "https://music.apple.com/us/album/6832546137",
+      "youtubeMusic": "https://music.youtube.com/watch?v=BRYLwqoW1nU",
+      "soundcloud": "https://soundcloud.com/srvcprvdr/OPTOCOUPLER",
+      "bandcamp": "https://srvcprvdr.bandcamp.com/track/OPTOCOUPLER"
+    }
+  },
+  {
+    "slug": "TRIBUTE",
+    "title": "TRIBUTE",
+    "type": "single",
+    "releaseDate": "2026-11-27",
+    "cover": "assets/covers/tribute.webp",
+    "accent": "#44373a",
+    "featured": true,
+    "blurb": "",
+    "links": {
+      "spotify": "https://open.spotify.com/album/1UnVSwfLreNBimLe6Eh86O",
+      "apple": "https://music.apple.com/us/album/6832187367",
+      "youtubeMusic": "https://music.youtube.com/watch?v=BuYCPocaaXo",
+      "soundcloud": "https://soundcloud.com/srvcprvdr/TRIBUTE",
+      "bandcamp": "https://srvcprvdr.bandcamp.com/track/TRIBUTE"
+    }
+  },
+  {
     "slug": "DIVISION",
     "title": "DIVISION",
     "type": "single",
