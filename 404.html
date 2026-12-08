@@ -5,22 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Page not found</title>
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#1e1e1e">
+    <meta name="theme-color" content="#eeeeee">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <style>
       body {
+        position: relative;
         margin: 0;
         min-height: 100vh;
         display: grid;
         place-items: center;
-        background: #1e1e1e url("assets/texture%202.svg") center / cover no-repeat fixed;
-        color: #eeeeee;
+        background: #eeeeee;
+        color: #1e1e1e;
         font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
         font-weight: 500;
         font-synthesis: none;
         line-height: 1.15;
       }
-      main { padding: 32px 20px; max-width: 28rem; }
+      .backdrop {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        width: 100%;
+        height: auto;
+        pointer-events: none;
+      }
+      main { position: relative; z-index: 1; padding: 32px 20px; max-width: 28rem; }
       h1 {
         margin: 0 0 10px;
         font-weight: 900;
@@ -29,11 +39,12 @@
         letter-spacing: -0.035em;
         line-height: 0.88;
       }
-      p { margin: 0 0 10px; color: #eeeeee; line-height: 1.2; }
-      a { color: #eeeeee; }
+      p { margin: 0 0 10px; color: #1e1e1e; line-height: 1.2; }
+      a { color: #1e1e1e; }
     </style>
   </head>
   <body>
+    <img class="backdrop" id="texture" alt="">
     <main>
       <h1>Page not found.</h1>
       <p>That address doesn't match anything here.</p>
@@ -43,6 +54,7 @@
       var next = location.pathname.replace(/\/[^/]*$/, "/");
       if (!next) next = "/";
       document.getElementById("home").href = next;
+      document.getElementById("texture").src = next + "assets/texture-2.png";
       var face = document.createElement("style");
       face.textContent = "@font-face{font-family:'Helvetica Neue';src:url('" + next + "assets/fonts/HelveticaNeueMedium.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'Helvetica Neue';src:url('" + next + "assets/fonts/HelveticaNeueBlack.otf') format('opentype');font-weight:900;font-style:normal;font-display:swap}";
       document.head.appendChild(face);
