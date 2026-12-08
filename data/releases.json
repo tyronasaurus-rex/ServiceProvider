@@ -1,5 +1,19 @@
 [
   {
+    "slug": "ANTECEDENT",
+    "title": "ANTECEDENT",
+    "type": "single",
+    "releaseDate": "2026-12-11",
+    "cover": "assets/covers/antecedent.webp",
+    "accent": "#308c87",
+    "featured": true,
+    "blurb": "",
+    "links": {
+      "soundcloud": "https://soundcloud.com/srvcprvdr/ANTECEDENT",
+      "bandcamp": "https://srvcprvdr.bandcamp.com/track/ANTECEDENT"
+    }
+  },
+  {
     "slug": "OPTOCOUPLER",
     "title": "OPTOCOUPLER",
     "type": "single",
