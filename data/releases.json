@@ -1,5 +1,22 @@
 [
   {
+    "slug": "LOSTANDFOUND",
+    "title": "LOST & FOUND",
+    "type": "ep",
+    "releaseDate": "2026-12-18",
+    "cover": "assets/covers/lostandfound.webp",
+    "accent": "#308c87",
+    "featured": true,
+    "blurb": "",
+    "links": {
+      "spotify": "https://open.spotify.com/album/6FZ3suCrE8rlGNmlc9RRDz",
+      "apple": "https://music.apple.com/us/album/lost-found-single/6837797494",
+      "youtubeMusic": "https://music.youtube.com/watch?v=AEEQ_0sq7Ow",
+      "soundcloud": "https://soundcloud.com/srvcprvdr/LOSTANDFOUND",
+      "bandcamp": "https://srvcprvdr.bandcamp.com/track/LOSTANDFOUND"
+    }
+  },
+  {
     "slug": "ANTECEDENT",
     "title": "ANTECEDENT",
     "type": "single",
