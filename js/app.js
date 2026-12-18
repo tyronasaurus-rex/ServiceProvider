@@ -485,7 +485,7 @@ function paintCover(release) {
 
 function paintRelease(release) {
   const upcoming = isUpcoming(release);
-  els.kicker.textContent = `${typeLabel(release.type)} · ${upcoming ? "Pre-save" : "Out now"}`;
+  els.kicker.textContent = `${typeLabel(release.type)}`;
   els.title.textContent = release.title;
   els.byline.textContent = site.artist;
   els.blurb.hidden = !release.blurb;
