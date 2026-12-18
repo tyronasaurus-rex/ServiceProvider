@@ -122,8 +122,6 @@ const els = {
   fallback: $("cover-fallback"),
   kicker: $("kicker"),
   title: $("title"),
-  byline: $("byline"),
-  blurb: $("blurb"),
   when: $("when"),
   countdown: $("countdown"),
   days: $("cd-days"),
@@ -487,9 +485,6 @@ function paintRelease(release) {
   const upcoming = isUpcoming(release);
   els.kicker.textContent = `${typeLabel(release.type)}`;
   els.title.textContent = release.title;
-  els.byline.textContent = site.artist;
-  els.blurb.hidden = !release.blurb;
-  els.blurb.textContent = release.blurb || "";
   if (hasValidDate(release)) {
     els.when.hidden = false;
     els.when.textContent = formatDate(startOfRelease(release));
@@ -761,9 +756,6 @@ function paintProfile() {
 function showEmpty() {
   els.kicker.textContent = "";
   els.title.textContent = "No releases yet";
-  els.byline.textContent = site.artist || "";
-  els.blurb.hidden = false;
-  els.blurb.textContent = "Add a release in data/releases.json and it will show up here.";
   els.when.hidden = true;
   els.countdown.hidden = true;
   els.links.replaceChildren();
